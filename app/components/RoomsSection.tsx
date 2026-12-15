@@ -18,41 +18,46 @@ interface RoomData {
 const allRooms: RoomData[] = [
   {
     id: 'luxury-pool',
-    name: 'Luxury Pool',
+    name: 'Luxury Pool & Rain Dance',
     category: 'Pool',
-    guests: 10,
-    description: 'Crystal-clear private luxury swimming pool with underwater lighting, poolside loungers, and open deck.',
-    features: ['Private Swimming Pool', 'Poolside Loungers', 'Ambient Night Lighting', 'Spacious Deck', 'Changing Rooms'],
+    guests: 20,
+    capacityUnit: 'Guests',
+    description: '2 crystal-clear swimming pools with scenic hill views, poolside loungers, and a covered mist Rain Dance zone.',
+    features: ['2 Swimming Pools', 'Covered Rain Dance Arena', 'Poolside Loungers & Deck'],
     images: [
-      '/img/AGP00691.JPG',
-      '/img/AGP00692.JPG',
-      '/img/AGP00696.JPG',
+      '/img/sorted/pool with guest .jpeg',
+      '/img/sorted/Pool 1.jpeg',
+      '/img/sorted/Pool 2 .jpeg',
+      '/img/sorted/Rain dance .jpeg',
     ],
   },
   {
-    id: 'deluxe-suite',
-    name: 'Deluxe Suite',
+    id: 'villa-rooms',
+    name: 'Luxury AC Villa Rooms',
     category: 'Suite',
-    guests: 2,
-    description: 'Elegantly appointed bedroom suite with warm ambient lighting, plush mattress, and garden sit-out.',
-    features: ['1 King Bed', 'En-suite Luxury Bath', 'Smart TV & Wi-Fi', 'Balcony Sit-out'],
+    guests: 8,
+    description: 'Modern marble-floor AC villa rooms with warm LED ceiling lights, spacious double beds, and en-suite baths.',
+    features: ['Air Conditioned Suites', 'Multiple King Beds', 'Modern Marble Interiors'],
     images: [
-      '/img/AGP00681.JPG',
-      '/img/AGP00682.JPG',
-      '/img/AGP00674.JPG',
+      '/img/sorted/WhatsApp Image 2026-12-15 at 11.22.17 PM.jpeg',
+      '/img/sorted/villas interance .jpeg',
+      '/img/sorted/villa room  (3).jpeg',
+      '/img/sorted/villa room  (4).jpeg',
+      '/img/sorted/villa room  (2).jpeg',
     ],
   },
   {
-    id: 'garden-suite',
-    name: 'Garden Cottage Suite',
+    id: 'garden-rooms',
+    name: 'Standard & Garden Rooms',
     category: 'Cottage',
-    guests: 4,
-    description: 'Charming cottage nestled right beside coconut palms and fruit orchards with open dining pavilion access.',
-    features: ['2 Queen Beds', 'Verandah Facing Lawn', 'Tea/Coffee Bar', 'Direct Bonfire Access'],
+    guests: 6,
+    description: 'Spacious farmhouse rooms opening directly onto the red-roofed verandah, lush green lawn, and garden swings.',
+    features: ['Spacious Family Beds', 'Direct Lawn & Garden Access', 'Verandah Sit-Out'],
     images: [
-      '/img/AGP00684.JPG',
-      '/img/AGP00683.JPG',
-      '/img/AGP00685.JPG',
+      '/img/sorted/main villa .jpeg',
+      '/img/sorted/normal rooms .jpeg',
+      '/img/sorted/WhatsApp Image 2026-12-15 at 11.22.47 PM (1).jpeg',
+      '/img/sorted/garden .jpeg',
     ],
   },
   {
@@ -64,6 +69,7 @@ const allRooms: RoomData[] = [
     description: 'Covered floodlit artificial turf arena ideal for box cricket, football, and energetic day-night group matches.',
     features: ['Covered Floodlit Arena', 'Box Cricket & Football', 'Cricket Kit & Stumps Included'],
     images: [
+      '/img/sorted/turf.jpeg',
       '/img/AGP00698.JPG',
       '/img/AGP00702.JPG',
     ],
@@ -127,19 +133,20 @@ export default function RoomsSection() {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all duration-300 ${
-                  selectedCategory === cat
+                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all duration-300 ${selectedCategory === cat
                     ? 'bg-[var(--charcoal)] text-white shadow-md'
                     : 'bg-white text-[var(--charcoal)]/80 hover:bg-[var(--cream-dark)] border border-[var(--charcoal)]/10'
-                }`}
+                  }`}
               >
                 {cat === 'All'
-                  ? 'All Accommodations'
+                  ? 'All Spaces'
                   : cat === 'Pool'
-                  ? 'Luxury Pool'
-                  : cat === 'Turf'
-                  ? 'Sports Turf'
-                  : `${cat}s`}
+                    ? 'Pools & Rain Dance'
+                    : cat === 'Suite'
+                      ? 'Villa Rooms'
+                      : cat === 'Cottage'
+                        ? 'Garden Rooms'
+                        : 'Sports Turf'}
               </button>
             ))}
           </div>
@@ -204,9 +211,8 @@ export default function RoomsSection() {
                     {room.images.map((_, dotIdx) => (
                       <span
                         key={dotIdx}
-                        className={`h-1.5 rounded-full transition-all duration-300 ${
-                          dotIdx === currentImgIdx ? 'w-5 bg-white' : 'w-1.5 bg-white/50'
-                        }`}
+                        className={`h-1.5 rounded-full transition-all duration-300 ${dotIdx === currentImgIdx ? 'w-5 bg-white' : 'w-1.5 bg-white/50'
+                          }`}
                       />
                     ))}
                   </div>
@@ -238,7 +244,7 @@ export default function RoomsSection() {
 
                   <div className="flex items-center justify-between pt-3 border-t border-[var(--charcoal)]/8">
                     <span className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-light)]">
-                      <Users size={14} className="text-[var(--charcoal)]"/> Up to {room.guests} {room.capacityUnit || 'Guests'}
+                      <Users size={14} className="text-[var(--charcoal)]" /> Up to {room.guests} {room.capacityUnit || 'Guests'}
                     </span>
                     <button
                       onClick={scrollToBooking}

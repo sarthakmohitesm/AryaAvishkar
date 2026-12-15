@@ -12,7 +12,7 @@ export default function HeroSection() {
     <section id="home" className="relative h-screen min-h-[700px] overflow-hidden">
       {/* Background photo — cinematic farmhouse at night */}
       <Image
-        src="/img/AGP00705.JPG"
+        src="/img/sorted/heero.jpeg"
         alt="Aryaavishkar Farmhouse Pool & Villa"
         fill
         priority
@@ -39,10 +39,22 @@ export default function HeroSection() {
             Your Perfect<br/>Farmhouse Getaway
           </h1>
 
-          <p className="text-white/80 text-base sm:text-lg leading-relaxed mb-8 max-w-md">
-            Experience luxury in nature with our premium farmhouse,
-            designed for peace, comfort and unforgettable memories.
+          <p className="text-white/85 text-base sm:text-lg leading-relaxed mb-6 max-w-lg">
+            Experience luxury in nature with our premium farmhouse in Karjat —
+            featuring <strong className="text-white font-semibold">2 Swimming Pools, Rain Dance, Box Cricket Turf, AC Villa Rooms</strong> &amp; homestyle dining.
           </p>
+
+          {/* Quick highlights strip */}
+          <div className="flex flex-wrap gap-2 mb-8">
+            {['2 Swimming Pools', 'Rain Dance', 'Cricket Turf', 'AC Villa & Rooms', 'Veg & Non-Veg Food'].map((tag) => (
+              <span
+                key={tag}
+                className="px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-white/90 text-[11px] font-medium"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
 
           {/* CTAs */}
           <div className="flex flex-wrap items-center gap-4">
@@ -58,18 +70,6 @@ export default function HeroSection() {
               </span>
               Watch Tour
             </button>
-          </div>
-
-          {/* Happy Guests */}
-          <div className="flex items-center gap-3 mt-10">
-            <div className="flex -space-x-2">
-              {[1,2,3,4,5].map((i) => (
-                <div key={i} className="w-8 h-8 rounded-full border-2 border-white/30 bg-gradient-to-br from-amber-200 to-amber-400 flex items-center justify-center text-[9px] font-bold text-amber-900">
-                  {String.fromCharCode(64 + i)}
-                </div>
-              ))}
-            </div>
-            <span className="text-white/80 text-xs font-medium">10K+ Happy Guests</span>
           </div>
         </div>
       </div>

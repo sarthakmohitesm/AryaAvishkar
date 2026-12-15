@@ -48,7 +48,7 @@ const meals: MealData[] = [
       { src: '/img/food/lunch.jpg', caption: 'Maharashtrian Veg Thali' },
       { src: '/img/food/fish-fry.jpg', caption: 'Surmai / Pomfret Fish Fry' },
       { src: '/img/food/prawn-curry.jpg', caption: 'Prawn Curry' },
-      { src: '/img/food/veg-kolhapuri.jpg', caption: 'Veg Kolhapuri' },
+      { src: '/img/sorted/food area .jpeg', caption: 'Covered Dining Pavilion' },
     ],
     vegTitle: 'Veg Menu',
     vegItems: [
@@ -88,6 +88,7 @@ const meals: MealData[] = [
     photos: [
       { src: '/img/food/dinner.jpg', caption: 'Paneer Masala & Dal Fry' },
       { src: '/img/food/chicken-sukka.jpg', caption: 'Chicken Sukka & Rassa' },
+      { src: '/img/sorted/food area .jpeg', caption: 'Covered Dining Pavilion' },
     ],
     vegTitle: 'Veg Menu',
     vegItems: [

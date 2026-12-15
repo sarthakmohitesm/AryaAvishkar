@@ -4,8 +4,8 @@ import Image from 'next/image';
 import { ArrowRight, TreePine, Users, Star } from 'lucide-react';
 
 const stats = [
-  { icon: TreePine, value: '5+', label: 'Acres of Greenery' },
-  { icon: Users, value: '1000+', label: 'Happy Visitors' },
+  { icon: TreePine, value: '2 Pools', label: '& Rain Dance' },
+  { icon: Users, value: '50+', label: 'Group Capacity' },
   { icon: Star, value: '4.9/5', label: 'Guest Rating' },
 ];
 
@@ -18,8 +18,8 @@ export default function AboutSection() {
           <div className="relative">
             <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-xl">
               <Image
-                src="/img/AGP00679.JPG"
-                alt="Aryaavishkar Farmhouse Fairy-Lit Garden Pavilion"
+                src="/img/sorted/main villa .jpeg"
+                alt="Aryaavishkar Farmhouse Main Villa & Lawn"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
@@ -38,8 +38,8 @@ export default function AboutSection() {
               A Luxurious Retreat<br/>Amidst Nature
             </h2>
             <p className="text-[var(--text-light)] text-[15px] leading-relaxed mb-8 max-w-md">
-              Escape the city and unwind at Aryaavishkar Farmhouse —
-              a perfect blend of modern luxury and natural beauty.
+              Escape the city and unwind at Aryaavishkar Farmhouse in Karjat —
+              featuring spacious AC villa suites, lush green lawns, 2 swimming pools, a covered rain dance zone, floodlit cricket turf, and fresh homestyle food.
             </p>
 
             {/* Stats row */}

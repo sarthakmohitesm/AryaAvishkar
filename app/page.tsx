@@ -4,6 +4,7 @@ import AboutSection from './components/AboutSection';
 import AmenitiesSection from './components/AmenitiesSection';
 import RoomsSection from './components/RoomsSection';
 import ExperiencesSection from './components/ExperiencesSection';
+import FoodSection from './components/FoodSection';
 import GallerySection from './components/GallerySection';
 import TestimonialsSection from './components/TestimonialsSection';
 import BookingSection from './components/BookingSection';
@@ -20,6 +21,7 @@ export default function Home() {
         <AmenitiesSection />
         <RoomsSection />
         <ExperiencesSection />
+        <FoodSection />
         <GallerySection />
         <TestimonialsSection />
         <BookingSection />

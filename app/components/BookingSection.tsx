@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import {
   CalendarDays,
   Users,
@@ -76,11 +77,12 @@ export default function BookingSection() {
   return (
     <section id="booking" className="relative py-20 sm:py-24 overflow-hidden bg-[#F4F0E8]">
       {/* Soft scenic farmhouse background with misty cream overlay */}
-      <div
-        className="absolute inset-0 bg-cover bg-center opacity-25 pointer-events-none"
-        style={{
-          backgroundImage: `url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=80')`,
-        }}
+      <Image
+        src="/img/AGP00697.JPG"
+        alt="Aryaavishkar Farmhouse Scenic Background"
+        fill
+        sizes="100vw"
+        className="object-cover object-center opacity-25 pointer-events-none"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-[#F4F0E8] via-[#F4F0E8]/75 to-[#F4F0E8] pointer-events-none" />
       <div className="absolute inset-0 bg-gradient-to-r from-[#F4F0E8]/90 via-[#F4F0E8]/60 to-transparent pointer-events-none" />

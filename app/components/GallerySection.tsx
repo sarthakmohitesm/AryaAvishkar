@@ -5,10 +5,14 @@ import Image from 'next/image';
 import { X, ZoomIn } from 'lucide-react';
 
 const photos = [
-  { src: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=85', alt: 'Cozy Bedroom Suite' },
-  { src: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=85', alt: 'Farmhouse Evening View' },
-  { src: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&q=85', alt: 'Dining Area Setup' },
-  { src: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=85', alt: 'Pool at Dusk' },
+  { src: '/img/AGP00695.JPG', alt: 'Poolside Villa at Dusk' },
+  { src: '/img/AGP00675.JPG', alt: 'Fairy-Lit Garden Pavilion' },
+  { src: '/img/AGP00681.JPG', alt: 'Luxury Cottage Row' },
+  { src: '/img/AGP00698.JPG', alt: 'Box Cricket & Turf Arena' },
+  { src: '/img/AGP00694.JPG', alt: 'Garden Swing & Lawn' },
+  { src: '/img/AGP00691.JPG', alt: 'Night Pool & Deck' },
+  { src: '/img/AGP00686.JPG', alt: 'Lush Green Walkway' },
+  { src: '/img/AGP00676.JPG', alt: 'Poolside Party Deck' },
 ];
 
 export default function GallerySection() {
@@ -56,7 +60,15 @@ export default function GallerySection() {
           <button onClick={() => setLightbox(null)} className="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 flex items-center justify-center text-white hover:bg-white/25 transition-colors" aria-label="Close">
             <X size={20} />
           </button>
-          <img src={photos[lightbox].src} alt={photos[lightbox].alt} className="max-w-full max-h-[85vh] rounded-xl object-contain" onClick={(e) => e.stopPropagation()} />
+          <div className="relative w-full max-w-4xl aspect-[16/10]" onClick={(e) => e.stopPropagation()}>
+            <Image
+              src={photos[lightbox].src}
+              alt={photos[lightbox].alt}
+              fill
+              sizes="90vw"
+              className="rounded-xl object-contain"
+            />
+          </div>
         </div>
       )}
     </section>

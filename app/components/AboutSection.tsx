@@ -18,8 +18,8 @@ export default function AboutSection() {
           <div className="relative">
             <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-xl">
               <Image
-                src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=900&q=85"
-                alt="Aryaavishkar Farmhouse Pool & Gazebo"
+                src="/img/AGP00679.JPG"
+                alt="Aryaavishkar Farmhouse Fairy-Lit Garden Pavilion"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"

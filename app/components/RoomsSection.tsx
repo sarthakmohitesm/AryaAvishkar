@@ -9,7 +9,7 @@ interface RoomData {
   name: string;
   category: string;
   guests: number;
-  price: string;
+  capacityUnit?: string;
   description: string;
   features: string[];
   images: string[];
@@ -17,17 +17,16 @@ interface RoomData {
 
 const allRooms: RoomData[] = [
   {
-    id: 'premium-villa',
-    name: 'Premium Luxury Villa',
-    category: 'Villa',
-    guests: 6,
-    price: '9,999',
-    description: 'A grand multi-bedroom luxury villa overlooking the private swimming pool and lit garden pavilion.',
-    features: ['Private Pool View', '3 King Beds', 'Air Conditioned', 'Spacious Patio', 'Private Lawn Access'],
+    id: 'luxury-pool',
+    name: 'Luxury Pool',
+    category: 'Pool',
+    guests: 10,
+    description: 'Crystal-clear private luxury swimming pool with underwater lighting, poolside loungers, and open deck.',
+    features: ['Private Swimming Pool', 'Poolside Loungers', 'Ambient Night Lighting', 'Spacious Deck', 'Changing Rooms'],
     images: [
-      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=85',
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=85',
-      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=85',
+      '/img/AGP00691.JPG',
+      '/img/AGP00692.JPG',
+      '/img/AGP00696.JPG',
     ],
   },
   {
@@ -35,13 +34,12 @@ const allRooms: RoomData[] = [
     name: 'Deluxe Suite',
     category: 'Suite',
     guests: 2,
-    price: '4,999',
     description: 'Elegantly appointed bedroom suite with warm ambient lighting, plush mattress, and garden sit-out.',
     features: ['1 King Bed', 'En-suite Luxury Bath', 'Smart TV & Wi-Fi', 'Balcony Sit-out'],
     images: [
-      'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=900&q=85',
-      'https://images.unsplash.com/photo-1590490360182-c33d57733427?w=900&q=85',
-      'https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=900&q=85',
+      '/img/AGP00681.JPG',
+      '/img/AGP00682.JPG',
+      '/img/AGP00674.JPG',
     ],
   },
   {
@@ -49,32 +47,30 @@ const allRooms: RoomData[] = [
     name: 'Garden Cottage Suite',
     category: 'Cottage',
     guests: 4,
-    price: '7,999',
     description: 'Charming cottage nestled right beside coconut palms and fruit orchards with open dining pavilion access.',
     features: ['2 Queen Beds', 'Verandah Facing Lawn', 'Tea/Coffee Bar', 'Direct Bonfire Access'],
     images: [
-      'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=900&q=85',
-      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=900&q=85',
-      'https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=900&q=85',
+      '/img/AGP00684.JPG',
+      '/img/AGP00683.JPG',
+      '/img/AGP00685.JPG',
     ],
   },
   {
-    id: 'royal-family-suite',
-    name: 'Royal Heritage Suite',
-    category: 'Suite',
-    guests: 8,
-    price: '12,999',
-    description: 'Expansive family suite ideal for large group reunions, wedding parties, and celebratory gatherings.',
-    features: ['4 King Beds', 'Massive Living Lounge', 'Panoramic Hill View', 'Dedicated Service'],
+    id: 'sports-turf',
+    name: 'Sports Turf & Box Cricket',
+    category: 'Turf',
+    guests: 16,
+    capacityUnit: 'Players',
+    description: 'Covered floodlit artificial turf arena ideal for box cricket, football, and energetic day-night group matches.',
+    features: ['Covered Floodlit Arena', 'Box Cricket & Football', 'Cricket Kit & Stumps Included'],
     images: [
-      'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=900&q=85',
-      'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=900&q=85',
-      'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=900&q=85',
+      '/img/AGP00698.JPG',
+      '/img/AGP00702.JPG',
     ],
   },
 ];
 
-const categories = ['All', 'Villa', 'Suite', 'Cottage'];
+const categories = ['All', 'Pool', 'Suite', 'Cottage', 'Turf'];
 
 export default function RoomsSection() {
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -137,14 +133,20 @@ export default function RoomsSection() {
                     : 'bg-white text-[var(--charcoal)]/80 hover:bg-[var(--cream-dark)] border border-[var(--charcoal)]/10'
                 }`}
               >
-                {cat === 'All' ? 'All Accommodations' : `${cat}s`}
+                {cat === 'All'
+                  ? 'All Accommodations'
+                  : cat === 'Pool'
+                  ? 'Luxury Pool'
+                  : cat === 'Turf'
+                  ? 'Sports Turf'
+                  : `${cat}s`}
               </button>
             ))}
           </div>
         </div>
 
         {/* Dynamic Rooms Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {filteredRooms.map((room) => {
             const currentImgIdx = imageIndices[room.id] || 0;
             const currentImg = room.images[currentImgIdx];
@@ -213,15 +215,10 @@ export default function RoomsSection() {
                 {/* Card Content */}
                 <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-start justify-between gap-2 mb-2">
+                    <div className="mb-2">
                       <h3 className="font-serif font-bold text-lg text-[var(--charcoal)] group-hover:text-[var(--forest)] transition-colors">
                         {room.name}
                       </h3>
-                      <div className="text-right shrink-0">
-                        <span className="text-xs text-[var(--text-light)] block">Starting at</span>
-                        <span className="font-bold text-base text-[var(--charcoal)]">₹{room.price}</span>
-                        <span className="text-[10px] text-[var(--text-light)]"> / night</span>
-                      </div>
                     </div>
 
                     <p className="text-xs text-[var(--text-light)] leading-relaxed mb-4">
@@ -241,7 +238,7 @@ export default function RoomsSection() {
 
                   <div className="flex items-center justify-between pt-3 border-t border-[var(--charcoal)]/8">
                     <span className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-light)]">
-                      <Users size={14} className="text-[var(--charcoal)]"/> Up to {room.guests} Guests
+                      <Users size={14} className="text-[var(--charcoal)]"/> Up to {room.guests} {room.capacityUnit || 'Guests'}
                     </span>
                     <button
                       onClick={scrollToBooking}
@@ -297,7 +294,7 @@ export default function RoomsSection() {
 
             <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
               <span className="text-xs text-white/70">
-                Capacity: <strong>{lightboxRoom.guests} Guests</strong> · Rates from <strong>₹{lightboxRoom.price}/night</strong>
+                Capacity: <strong>Up to {lightboxRoom.guests} {lightboxRoom.capacityUnit || 'Guests'}</strong>
               </span>
               <button
                 onClick={() => {

@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { ArrowRight, Play } from 'lucide-react';
 
 export default function HeroSection() {
@@ -10,9 +11,13 @@ export default function HeroSection() {
   return (
     <section id="home" className="relative h-screen min-h-[700px] overflow-hidden">
       {/* Background photo — cinematic farmhouse at night */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=85')` }}
+      <Image
+        src="/img/AGP00705.JPG"
+        alt="Aryaavishkar Farmhouse Pool & Villa"
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-center"
       />
       {/* Dark vignette overlay */}
       <div className="absolute inset-0 bg-gradient-to-r from-[rgba(10,15,10,0.80)] via-[rgba(10,15,10,0.45)] to-[rgba(10,15,10,0.25)]" />

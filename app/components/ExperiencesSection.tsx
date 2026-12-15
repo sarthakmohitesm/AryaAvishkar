@@ -4,9 +4,9 @@ import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 
 const photos = [
-  { src: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500&q=85', alt: 'Evening View' },
-  { src: 'https://images.unsplash.com/photo-1510312305653-8ed496efae75?w=500&q=85', alt: 'Bonfire Night' },
-  { src: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=500&q=85', alt: 'Garden Party' },
+  { src: '/img/AGP00680.JPG', alt: 'Fairy-Lit Garden Celebration Pavilion' },
+  { src: '/img/AGP00702.JPG', alt: 'Indoor Turf & Box Cricket Arena' },
+  { src: '/img/AGP00676.JPG', alt: 'Poolside Party Deck' },
 ];
 
 export default function ExperiencesSection() {

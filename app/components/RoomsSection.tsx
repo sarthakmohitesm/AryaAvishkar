@@ -39,7 +39,7 @@ const allRooms: RoomData[] = [
     description: 'Modern marble-floor AC villa rooms with warm LED ceiling lights, spacious double beds, and en-suite baths.',
     features: ['Air Conditioned Suites', 'Multiple King Beds', 'Modern Marble Interiors'],
     images: [
-      '/img/sorted/WhatsApp Image 2026-12-15 at 11.22.17 PM.jpeg',
+      '/img/sorted/heero.jpeg',
       '/img/sorted/villas interance .jpeg',
       '/img/sorted/villa room  (3).jpeg',
       '/img/sorted/villa room  (4).jpeg',
